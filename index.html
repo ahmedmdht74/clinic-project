@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مشروع العيادة – رحلة بالأنيميشن</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaf8ff;--card:#fff;--tx:#12324a;--mut:#58768c;--pri:#14b8a6;--vio:#7c5cff;--sun:#ffc83d;--red:#ff6b6b;--bd:#bfe3f2;--code:#12263a;--ct:#d8ecff;--ok:#12a36b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2233;--card:#16354b;--tx:#eaf6ff;--mut:#9cc0d6;--bd:#2a5470;--code:#081521}}
+:root[data-theme="dark"]{--bg:#0d2233;--card:#16354b;--tx:#eaf6ff;--mut:#9cc0d6;--bd:#2a5470;--code:#081521}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:18px;line-height:1.6}
+.w{max-width:900px;margin:0 auto;padding:14px}
+h1{margin:0;font-size:1.5rem;font-weight:800}
+.sub{color:var(--mut);margin:0 0 8px}
+.dots{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.dots i{height:10px;flex:1;min-width:14px;border-radius:9px;background:var(--bd);cursor:pointer;transition:.3s}
+.dots i.on{background:var(--pri)}.dots i.done{background:var(--sun)}
+.box{background:var(--card);border:3px solid var(--bd);border-radius:22px;padding:16px;min-height:380px}
+.box h2{margin:0 0 4px;font-size:1.35rem}
+.box p.d{margin:0 0 12px;color:var(--mut)}
+.nav{display:flex;gap:10px;margin-top:12px}
+button{font:inherit;font-weight:700;border:0;border-radius:16px;padding:8px 18px;cursor:pointer;background:var(--pri);color:#fff;transition:transform .15s}
+button:hover{transform:translateY(-2px)}button:active{transform:scale(.95)}
+button.alt{background:var(--vio)}button.sun{background:var(--sun);color:#3a2a00}button.red{background:var(--red)}button.ok{background:var(--ok)}
+button:disabled{opacity:.4;cursor:default;transform:none}
+button:focus-visible,.dots i:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.nav .sp{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tb{border:3px solid var(--bd);border-radius:18px;padding:12px;text-align:center;animation:pop .5s both}
+.tb b{display:block;font-size:2rem}
+@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes slide{from{transform:translateX(60px);opacity:0;background:var(--sun)}to{transform:none;opacity:1}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes out{to{transform:translateX(-80px);opacity:0;height:0}}
+.sc{overflow-x:auto;border-radius:14px;border:2px solid var(--bd)}
+table{border-collapse:collapse;width:100%;direction:ltr;font-size:.9rem;text-align:left}
+th{background:var(--pri);color:#fff;padding:6px 10px;white-space:nowrap}
+td{padding:6px 10px;border-top:1px solid var(--bd);white-space:nowrap}
+tr.row{animation:slide .6s both}
+tr.gone{animation:out .5s forwards}
+pre,.term{direction:ltr;text-align:left;background:var(--code);color:var(--ct);border-radius:14px;padding:12px;font:14px/1.7 ui-monospace,Consolas,monospace;margin:8px 0;overflow-x:auto;white-space:pre-wrap}
+pre .hl,.term .hl{background:#7c5cff55;border-radius:4px;display:inline-block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;direction:ltr;margin:8px 0}
+.chip{background:var(--sun);color:#3a2a00;border-radius:12px;padding:4px 12px;font-family:ui-monospace,Consolas,monospace;font-size:.9rem;animation:pop .4s both}
+.chip small{display:block;color:#7a5b00;font-size:.7rem}
+.card{border:3px solid var(--bd);border-radius:18px;padding:10px 14px;animation:pop .5s both;direction:ltr;text-align:left;font-size:.95rem}
+.card h4{margin:0 0 4px;font-size:1rem}
+.chain{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.arr{text-align:center;font-size:1.3rem;animation:fade .4s both;color:var(--vio)}
+.b{padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:700;color:#fff;display:inline-block;transition:background .4s}
+.b.Confirmed{background:var(--ok)}.b.Pending{background:#d99200}.b.Cancelled{background:var(--red)}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.pick button{background:var(--card);color:var(--tx);border:3px solid var(--bd)}
+.pick button.sel{border-color:var(--vio);background:var(--vio);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;direction:ltr}
+.menu button{text-align:left;background:var(--card);color:var(--tx);border:3px solid var(--bd);font-size:.9rem}
+.menu button.sel{border-color:var(--pri);background:var(--pri);color:#fff}
+.say{background:var(--sun);color:#3a2a00;border-radius:16px;padding:8px 14px;margin:10px 0;animation:fade .5s both}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style></head><body><div class="w">
+<h1>🏥 مشروع العيادة – رحلة خطوة بخطوة</h1>
+<p class="sub">دوس «التالي» وشوف الكود بيتحرك قدامك</p>
+<div class="dots" id="dots"></div>
+<div class="box" id="box"></div>
+<div class="nav"><button id="pv" class="alt">⬅ السابق</button><span class="sp"></span><button id="nx">التالي ➡</button></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);let cur=0,tk=0;
+const D=[['Dentistry','🦷'],['Pediatrics','👶'],['Cardiology','❤️'],['Dermatology','🧴'],['Ophthalmology','👁️']];
+const DR=[[1,'Ahmed Hassan','Dentist','01011112222',1],[2,'Mona Adel','Pediatrician','01022223333',2],[3,'Ali Mohamed','Cardiologist','01033334444',3],[4,'Sara Ahmed','Dermatologist','01044445555',4],[5,'Omar Khaled','Ophthalmologist','01055556666',5],[6,'Youssef Samir','Dentist','01066667777',1]];
+const P=[[1,'Youssef Ahmed',17,'01111112222'],[2,'Sara Mohamed',15,'01122223333'],[3,'Omar Ali',16,'01133334444'],[4,'Mariam Hassan',22,'01144445555']];
+let A=[[1,1,1,'2026-12-07','Confirmed'],[2,2,2,'2026-12-07','Pending'],[3,3,3,'2026-12-08','Confirmed']];
+const bd=s=>`<span class="b ${s}">${{Confirmed:'✅ Confirmed',Pending:'⏳ Pending',Cancelled:'❌ Cancelled'}[s]}</span>`;
+const T=(c,r)=>`<div class="sc"><table><tr>${c.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map((x,i)=>`<tr class="row" style="animation-delay:${i*.12}s">${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const wait=(f,ms)=>{const k=tk;setTimeout(()=>{if(k===tk)f()},ms)};
+const head=(t,d)=>`<h2>${t}</h2><p class="d">${d}</p>`;
+const say=t=>`<div class="say">💡 ${t}</div>`;
+
+const S=[
+// 0 intro
+b=>{b.innerHTML=head('🎯 هنبني إيه؟','برنامج بيدير عيادة كاملة: دكاتره ومرضاه ومواعيده. كله بايثون + قاعدة بيانات.')+
+`<div class="grid">${[['🏢','Departments','الأقسام'],['🩺','Doctors','الدكاترة'],['🧒','Patients','المرضى'],['📅','Appointments','المواعيد']].map((x,i)=>`<div class="tb" style="animation-delay:${i*.35}s"><b>${x[0]}</b>${x[1]}<br><small>${x[2]}</small></div>`).join('')}</div>`+say('4 جداول = 4 كلاسات في بايثون. كل جدول له كلاس بنفس الاسم تقريبًا!')},
+// 1 create
+b=>{const t={Departments:['Id','Name'],Doctors:['Id','Name','Specialty','Phone','Dept_Id'],Patients:['Id','Name','Age','Phone'],Appointments:['Id','Patient_Id','Doctor_Id','Appointment_Date','Status']};
+const ty={Id:'INTEGER PRIMARY KEY AUTOINCREMENT',Age:'INTEGER',Dept_Id:'INTEGER',Patient_Id:'INTEGER',Doctor_Id:'INTEGER'};
+b.innerHTML=head('🏗️ الخطوة 1: نبني الجداول','اختار جدول وشوف أعمدته بتتبني واحد واحد')+`<div class="pick" id="pk">${Object.keys(t).map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div><div id="o"></div>`;
+const show=n=>{document.querySelectorAll('#pk button').forEach(x=>x.classList.toggle('sel',x.dataset.n===n));
+$('#o').innerHTML=`<pre>CREATE TABLE ${n} (\n${t[n].map(c=>`    ${c} ${ty[c]||'TEXT'}`).join(',\n')}\n);</pre><div class="chips">${t[n].map((c,i)=>`<span class="chip" style="animation-delay:${i*.25}s">${c}${c==='Id'?'<small>🔑 رقم مميز</small>':''}</span>`).join('')}</div>`};
+$('#pk').onclick=e=>e.target.dataset.n&&show(e.target.dataset.n);show('Doctors');
+$('#o').insertAdjacentHTML('afterend',say('الـ Id بيتحط لوحده (AUTOINCREMENT) – زي رقم الكرسي في الفصل!'))},
+// 2 insert
+b=>{let n=0;b.innerHTML=head('📥 الخطوة 2: نضيف بيانات','كل ضغطة بتدخّل دكتور جديد في الجدول')+`<pre id="q">INSERT INTO Doctors (Name, Specialty, Phone, Dept_Id)\nVALUES (...);</pre><button id="ad">➕ ضيف دكتور</button> <button id="al" class="sun">⚡ ضيف الكل</button><div id="tb" style="margin-top:10px"></div>`;
+const draw=()=>{const r=DR.slice(0,n).map(x=>x.map(String));$('#tb').innerHTML=T(['Id','Name','Specialty','Phone','Dept_Id'],r)};
+const add=()=>{if(n>=DR.length)return;const x=DR[n++];$('#q').textContent=`INSERT INTO Doctors (Name, Specialty, Phone, Dept_Id)\nVALUES ('${x[1]}', '${x[2]}', '${x[3]}', ${x[4]});`;$('#tb').innerHTML=T(['Id','Name','Specialty','Phone','Dept_Id'],DR.slice(0,n-1).map(y=>y.map(String)));
+const t=$('#tb table');t.insertAdjacentHTML('beforeend',`<tr class="row">${x.map(y=>`<td>${y}</td>`).join('')}</tr>`);if(n>=DR.length)$('#ad').disabled=true};
+$('#ad').onclick=add;$('#al').onclick=()=>{n=DR.length;$('#q').textContent='INSERT INTO Doctors (...)\nVALUES (...), (...), (...), ...;';draw();$('#ad').disabled=true}},
+// 3 relation
+b=>{b.innerHTML=head('🔗 الخطوة 3: الربط بين الجداول','دوس على دكتور وشوف السهم رايح لقسمه')+`<div class="pick" id="pk">${DR.map(x=>`<button data-i="${x[0]}">${x[1]}</button>`).join('')}</div><div id="o"></div>`+say('الـ Dept_Id جوه الدكتور = رقم القسم. كده مش محتاجين نكتب اسم القسم كل مرة!');
+$('#pk').onclick=e=>{const i=e.target.dataset.i;if(!i)return;document.querySelectorAll('#pk button').forEach(x=>x.classList.toggle('sel',x===e.target));const d=DR[i-1],dp=D[d[4]-1];
+$('#o').innerHTML=`<div class="chain"><div class="card"><h4>🩺 Doctors</h4>${d[1]} – ${d[2]}<br><b>Dept_Id = ${d[4]}</b></div><div class="arr" style="animation-delay:.3s">⬇️</div><div class="card" style="animation-delay:.6s"><h4>🏢 Departments</h4>Id = ${d[4]} → <b>${dp[1]} ${dp[0]}</b></div></div>`}},
+// 4 tuple to class
+b=>{const d=DR[0];b.innerHTML=head('🔄 الخطوة 4: من Tuple لكائن','قاعدة البيانات بتديك Tuple عادي… وإحنا نحوّله لـ Doctor!')+
+`<pre>doctor_tuple = cursor.fetchone()\ndoctor = ConvertFromTupleToClass(doctor_tuple)</pre><div class="chips">${d.map((x,i)=>`<span class="chip" style="animation-delay:${i*.2}s">'${x}'<small>[${i}]</small></span>`).join('')}</div><button id="cv" class="alt">✨ حوّل لكائن</button><div id="o"></div>`;
+$('#cv').onclick=()=>{const f=['id','name','specialty','phone','dept_id'];$('#o').innerHTML=`<div class="arr">⬇️ ConvertFromTupleToClass</div><div class="card"><h4>👨‍⚕️ doctor (Doctor)</h4>${f.map((k,i)=>`<div style="animation:fade .4s ${i*.3}s both">doctor.${k} = <b>${d[i]}</b> <small>← [${i}]</small></div>`).join('')}</div>`;$('#cv').disabled=true}},
+// 5 display doctors
+b=>{b.innerHTML=head('📋 الخطوة 5: اعرض كل الدكاترة','الكود بيمشي سطر سطر… دوس شغّل!')+`<pre id="c"><span id="l1">cursor.execute("SELECT * FROM Doctors")</span>\n<span id="l2">doctors = cursor.fetchall()</span>\n<span id="l3">for doctor_tuple in doctors:</span>\n<span id="l4">    doctor = ConvertDoctor(doctor_tuple)</span>\n<span id="l5">    doctor.DisplayDoctorData()</span></pre><button id="rn">▶️ شغّل</button><div class="term" id="tm" style="min-height:80px"></div>`;
+$('#rn').onclick=()=>{const k=++tk;$('#rn').disabled=true;$('#tm').innerHTML='';const hl=n=>{document.querySelectorAll('#c span').forEach((s,i)=>s.className=i===n-1?'hl':'')};
+hl(1);wait(()=>hl(2),700);wait(()=>hl(3),1400);let t=2100;DR.forEach((d,i)=>{wait(()=>{hl(4);},t);wait(()=>{hl(5);$('#tm').insertAdjacentHTML('beforeend',`<div style="animation:fade .4s both">------------------------------<br>Doctor ID : ${d[0]} == Doctor Name : ${d[1]} == Specialty : ${d[2]}</div>`)},t+450);t+=900});wait(()=>{hl(0);$('#rn').disabled=false},t)}},
+// 6 book
+b=>{let p=0,d=0;b.innerHTML=head('📝 الخطوة 6: احجز ميعاد','اختار مريض ودكتور وبعدين احجز')+`<b>🧒 المريض:</b><div class="pick" id="pp">${P.map(x=>`<button data-i="${x[0]}">${x[1]}</button>`).join('')}</div><b>🩺 الدكتور:</b><div class="pick" id="pd">${DR.map(x=>`<button data-i="${x[0]}">${x[1]}</button>`).join('')}</div><pre id="q">INSERT INTO Appointments (...) VALUES (?, ?, date, 'Pending')</pre><button id="bk" class="ok">📅 احجز</button><div id="tb" style="margin-top:10px"></div>`;
+const sel=(id,fn)=>$(id).onclick=e=>{const i=e.target.dataset.i;if(!i)return;fn(+i);document.querySelectorAll(id+' button').forEach(x=>x.classList.toggle('sel',x===e.target));q()};
+const q=()=>$('#q').textContent=`INSERT INTO Appointments (Patient_Id, Doctor_Id, Appointment_Date, Status)\nVALUES (${p||'?'}, ${d||'?'}, '2026-12-16', 'Pending');`;
+sel('#pp',i=>p=i);sel('#pd',i=>d=i);const show=()=>$('#tb').innerHTML=T(['Id','Patient_Id','Doctor_Id','Date','Status'],A.map(x=>[...x.slice(0,4),bd(x[4])]));show();
+$('#bk').onclick=()=>{if(!p||!d){$('#q').textContent='⚠️ اختار مريض ودكتور الأول!';return}A.push([A.length+1+(A.at(-1)[0]>A.length?1:0)*0,p,d,'2026-12-16','Pending']);A[A.length-1][0]=Math.max(...A.slice(0,-1).map(x=>x[0]))+1;show();$('#tb').insertAdjacentHTML('beforeend',say('اتحجز! الحالة بتبدأ دايمًا Pending ⏳'))}},
+// 7 chain
+b=>{b.innerHTML=head('🧩 الخطوة 7: اعرض الميعاد بالتفاصيل','الميعاد فيه أرقام بس… بنروح نجيب باقي المعلومات من الجداول التانية')+`<button id="rp" class="sun">🔁 شغّل تاني</button><div id="o" style="margin-top:8px"></div>`;
+const go=()=>{const a=A.at(-1),pt=P.find(x=>x[0]===a[1])||P[0],dc=DR.find(x=>x[0]===a[2])||DR[0],dp=D[dc[4]-1];
+const c=(h,t,i)=>`<div class="card" style="animation-delay:${i*.9}s"><h4>${h}</h4>${t}</div>`,ar=(t,i)=>`<div class="arr" style="animation-delay:${i*.9-.4}s">⬇️ <small>${t}</small></div>`;
+$('#o').innerHTML=`<div class="chain">${c('📅 Appointments',`Id ${a[0]} – ${a[3]} – ${bd(a[4])}<br>Patient_Id = ${a[1]} , Doctor_Id = ${a[2]}`,0)}${ar('SELECT * FROM Patients WHERE Id = '+a[1],1)}${c('🧒 Patients',`${pt[1]} – age ${pt[2]}`,1)}${ar('SELECT * FROM Doctors WHERE Id = '+a[2],2)}${c('🩺 Doctors',`${dc[1]} – ${dc[2]}`,2)}${ar('SELECT * FROM Departments WHERE Id = '+dc[4],3)}${c('🏢 Departments',`${dp[1]} ${dp[0]}`,3)}</div>`};
+$('#rp').onclick=go;go()},
+// 8 update/delete
+b=>{b.innerHTML=head('🛠️ الخطوة 8: غيّر أو امسح','أكّد الميعاد، الغيه، أو امسحه خالص')+`<div id="l"></div><pre id="q">-- اختار حاجة من الأزرار</pre>`;
+const draw=()=>{$('#l').innerHTML=A.length?A.map(a=>`<div class="card" id="a${a[0]}" style="margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>#${a[0]} · patient ${a[1]} · doctor ${a[2]} · ${a[3]}</span>${bd(a[4])}<span style="flex:1"></span><button class="ok" data-a="${a[0]}" data-s="Confirmed">1 ✅</button><button class="sun" data-a="${a[0]}" data-s="Cancelled">2 ❌</button><button class="red" data-a="${a[0]}" data-s="del">🗑️</button></div>`).join(''):'<p>مفيش مواعيد! ارجع الخطوة 6 واحجز 😄</p>'};draw();
+$('#l').onclick=e=>{const i=+e.target.dataset.a,s=e.target.dataset.s;if(!i)return;
+if(s==='del'){$('#q').textContent=`DELETE FROM Appointments WHERE Id = ${i};\nconnection.commit()`;const el=$('#a'+i);el.style.animation='out .5s forwards';wait(()=>{A=A.filter(x=>x[0]!==i);draw()},500)}
+else{$('#q').textContent=`UPDATE Appointments SET Status = '${s}' WHERE Id = ${i};\nconnection.commit()`;A.find(x=>x[0]===i)[4]=s;const bg=$('#a'+i+' .b');bg.className='b '+s;bg.textContent={Confirmed:'✅ Confirmed',Cancelled:'❌ Cancelled'}[s]}}},
+// 9 menu
+b=>{const M=[['1. Display All Doctors','DisplayAllDoctors()','SELECT * FROM Doctors'],['2. Add New Doctor','AddNewDoctor()','INSERT INTO Doctors ...'],['3. Display All Patients','DisplayAllPatients()','SELECT * FROM Patients'],['4. Add New Patient','AddNewPatient()','INSERT INTO Patients ...'],['5. Search Patient','SearchPatient()','SELECT ... WHERE Id = ...'],['6. Display All Departments','DisplayAllDepartments()','SELECT * FROM Departments'],['7. Book Appointment','BookAppointment()','INSERT INTO Appointments ...'],['8. Display All Appointments','DisplayAllAppointments()','4 × SELECT (مواعيد + مريض + دكتور + قسم)'],['9. Update Appointment Status','UpdateAppointmentStatus()','UPDATE Appointments SET Status ...'],['10. Delete Appointment','DeleteAppointment()','DELETE FROM Appointments ...'],['11. Exit','connection.close()','run = False 👋']];
+b.innerHTML=head('🎮 الخطوة 9: القائمة الرئيسية','while run == True: بتفضل تلف وتورّي القائمة… دوس على اختيار!')+`<div class="menu" id="m">${M.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('')}</div><pre id="o">while run == True:\n    choice = input("Enter Your Choice : ")</pre>`;
+$('#m').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;document.querySelectorAll('#m button').forEach(x=>x.classList.toggle('sel',x===e.target));const m=M[i];$('#o').innerHTML=`choice == "${+i+1}"  ➜  <span class="hl">${m[1]}</span>\nSQL:  ${m[2]}\n↩️ ${+i===10?'خلاص البرنامج وقف':'وبعدين يرجع للقائمة تاني'}`}}
+];
+function render(){tk++;const b=$('#box');b.style.animation='none';b.offsetWidth;b.style.animation='fade .4s both';S[cur](b);
+$('#dots').innerHTML=S.map((_,i)=>`<i tabindex="0" role="button" aria-label="خطوة ${i+1}" class="${i===cur?'on':i<cur?'done':''}" data-i="${i}"></i>`).join('');
+$('#pv').disabled=cur===0;$('#nx').disabled=cur===S.length-1;$('#nx').textContent=cur===S.length-2?'آخر خطوة ➡':'التالي ➡'}
+$('#pv').onclick=()=>{cur--;render()};$('#nx').onclick=()=>{cur++;render()};
+$('#dots').onclick=e=>{if(e.target.dataset.i){cur=+e.target.dataset.i;render()}};
+$('#dots').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.i){cur=+e.target.dataset.i;render()}};
+render();
+</script></body></html>
